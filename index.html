@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>初心者のためのAI勉強会</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #4e6cf4;
+      --accent-dark: #3147c6;
+      --bg: #f6f7fb;
+      --text: #243043;
+      --muted: #5f708d;
+      font-size: clamp(14px, 1.4vw, 16px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    body {
+      font-family: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 28px;
+      box-shadow: 0 25px 50px rgba(36, 48, 67, 0.15);
+      overflow: hidden;
+      max-width: 920px;
+      width: min(100%, 960px);
+      display: grid;
+      grid-template-rows: minmax(280px, 3fr) minmax(200px, 2fr);
+    }
+
+    .hero {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      min-height: 280px;
+      background: linear-gradient(135deg, rgba(78, 108, 244, 0.6), rgba(78, 108, 244, 0.1)),
+        url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0));
+    }
+
+    .hero-content {
+      position: relative;
+      padding: clamp(2rem, 5vw, 3rem);
+      color: #fff;
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4vw, 3.3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-top: 0.75rem;
+    }
+
+    .hero-summary {
+      margin-top: 1rem;
+      font-size: 1rem;
+      max-width: 540px;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    .details {
+      padding: clamp(2rem, 4vw, 3rem);
+      background: linear-gradient(135deg, rgba(78, 108, 244, 0.08), transparent);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: clamp(1.5rem, 3vw, 2.4rem);
+    }
+
+    .detail-item {
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 18px;
+      padding: 1.6rem;
+      box-shadow: inset 0 0 0 1px rgba(78, 108, 244, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .detail-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(78, 108, 244, 0.12);
+    }
+
+    .detail-label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .detail-value {
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .detail-value strong {
+      display: block;
+      font-size: 1.05em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 1.25rem;
+      }
+
+      .card {
+        grid-template-rows: minmax(220px, 1fr) minmax(260px, 1fr);
+        border-radius: 22px;
+      }
+
+      .hero-content {
+        padding: 2rem;
+      }
+
+      .detail-item {
+        padding: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <article class="card" aria-labelledby="event-title">
+    <section class="hero">
+      <div class="hero-content">
+        <p class="hero-subtitle">INTERNAL WORKSHOP</p>
+        <h1 class="hero-title" id="event-title">初心者のためのAI勉強会</h1>
+        <p class="hero-summary">
+          『AIはなんとなく使っているけど、どんなことができるのかわからない。』『ChatGPTしか使ったことがなく、他のAIにも詳しくなりたい。』そんな方のために勉強会を開きます！AIの基礎知識から実際の使い方まで幅広く学びましょう！
+        </p>
+      </div>
+    </section>
+    <section class="details" aria-label="勉強会の詳細">
+      <div class="detail-item">
+        <p class="detail-label">開催日時</p>
+        <p class="detail-value">
+          <strong>2025年11月1日 (土)</strong>
+          10:00 - 12:00
+        </p>
+      </div>
+      <div class="detail-item">
+        <p class="detail-label">場所</p>
+        <p class="detail-value">
+          <strong>会議室A</strong>
+        </p>
+      </div>
+      <div class="detail-item">
+        <p class="detail-label">概要</p>
+        <p class="detail-value">
+          <strong>AIの基礎から応用まで</strong>
+          基礎知識の整理と実際の使い方を丁寧に学べる初心者向けセッションです。
+        </p>
+      </div>
+    </section>
+  </article>
+</body>
+</html>
